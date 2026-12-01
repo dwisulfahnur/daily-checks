@@ -3,11 +3,13 @@ import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { supabase } from '../api/supabaseClient'
 import Logo from '../components/Logo'
+import { isDesktop } from '../platform'
 
 /**
  * Email sign-in: Supabase sends a magic link AND a 6-digit code.
  * The code path matters for the installed PWA on iOS, where the emailed
- * link opens Safari (separate storage) instead of the home-screen app.
+ * link opens Safari (separate storage) instead of the home-screen app,
+ * and for the desktop app, where the link opens the browser instead.
  */
 export default function Login() {
   const [email, setEmail] = useState('')
@@ -20,7 +22,7 @@ export default function Login() {
     e.preventDefault()
     setBusy(true)
     setError(null)
-    const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.origin } })
+    const { error } = await supabase.auth.signInWithOtp({ email, options: isDesktop ? {} : { emailRedirectTo: window.location.origin } })
     setBusy(false)
     if (error) setError(error.message)
     else setStep('code')
@@ -76,7 +78,8 @@ export default function Login() {
                 </div>
                 <p className="font-semibold">Check your inbox</p>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                  We sent a link and a code to <span className="font-medium text-slate-900 dark:text-white">{email}</span>
+                  {isDesktop ? 'Enter the code we sent to ' : 'We sent a link and a code to '}
+                  <span className="font-medium text-slate-900 dark:text-white">{email}</span>
                 </p>
               </div>
               <input
@@ -102,9 +105,11 @@ export default function Login() {
             </form>
           )}
         </div>
-        <Link to="/" className="btn-ghost mx-auto mt-6 flex w-fit text-xs">
-          <ArrowLeft className="size-3.5" /> Back to home
-        </Link>
+        {!isDesktop && (
+          <Link to="/" className="btn-ghost mx-auto mt-6 flex w-fit text-xs">
+            <ArrowLeft className="size-3.5" /> Back to home
+          </Link>
+        )}
       </div>
     </div>
   )

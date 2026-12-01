@@ -14,6 +14,7 @@ import { Privacy, Terms } from './pages/Legal'
 import Login from './pages/Login'
 import Setup from './pages/Setup'
 import Today from './pages/Today'
+import { isDesktop } from './platform'
 
 const NAV = [
   { to: '/', label: 'Today', icon: CheckCircle2 },
@@ -41,7 +42,8 @@ export default function App() {
         <Route path="*" element={<AppShell email={session.user.email ?? ''} />} />
       ) : (
         <>
-          <Route path="/" element={<Landing />} />
+          {/* The desktop app skips the marketing page and opens on sign-in */}
+          <Route path="/" element={isDesktop ? <Login /> : <Landing />} />
           <Route path="/login" element={<Login />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </>

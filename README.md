@@ -104,3 +104,19 @@ src/components/
 **Vercel:** build command `npm run build`, output `dist`, the two `VITE_SUPABASE_*` env vars. [`vercel.json`](vercel.json) has the SPA fallback and headers.
 
 Then in Supabase, set *Site URL* to the deployed URL and add it to *Redirect URLs* (keep `http://localhost:5173` there for local dev).
+
+## macOS app (Tauri)
+
+[`src-tauri/`](src-tauri/) wraps the same web build in a native macOS window (WebKit, ~3 MB DMG). Needs the Rust toolchain (`curl https://sh.rustup.rs -sSf | sh`).
+
+| Command | |
+|---|---|
+| `npm run desktop:dev` | Run the app against the Vite dev server |
+| `npm run desktop:build` | Build `src-tauri/target/release/bundle/dmg/Daily Checks_<version>_aarch64.dmg` |
+| `npm run desktop:build:universal` | One DMG for Apple Silicon + Intel (first run `rustup target add x86_64-apple-darwin`) |
+
+- The Supabase URL and anon key come from `.env` at build time, the same as for the web build.
+- The desktop app opens on the sign-in screen instead of the landing page. Sign in with the **code** from the email, because the link opens your browser.
+- The desktop CSP lives in `src-tauri/tauri.conf.json` (`app.security.csp`), not `public/_headers`.
+- Bump `version` in `src-tauri/tauri.conf.json` for each release. Change `identifier` before your first public release, since macOS ties app data to it.
+- **Unsigned builds:** macOS blocks them when downloaded ("can't be opened" or "is damaged"). Users can allow them under **System Settings → Privacy & Security → Open Anyway**, or run `xattr -cr "/Applications/Daily Checks.app"`. To distribute publicly, sign and notarize with an Apple Developer ID ($99/year) by setting `APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD` and `APPLE_TEAM_ID` before `npm run desktop:build`.
