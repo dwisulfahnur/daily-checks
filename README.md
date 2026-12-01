@@ -114,6 +114,7 @@ Then in Supabase, set *Site URL* to the deployed URL and add it to *Redirect URL
 | `npm run desktop:dev` | Run the app against the Vite dev server |
 | `npm run desktop:build` | Build `src-tauri/target/release/bundle/dmg/Daily Checks_<version>_aarch64.dmg` |
 | `npm run desktop:build:universal` | One DMG for Apple Silicon + Intel (first run `rustup target add x86_64-apple-darwin`) |
+| `npm run release -- patch` | Bump the version, build a universal DMG, commit, tag, push and create a GitHub Release (see [`scripts/release.sh`](scripts/release.sh); needs `brew install gh && gh auth login`) |
 
 - The Supabase URL and anon key come from `.env` at build time, the same as for the web build.
 - The desktop app opens on the sign-in screen instead of the landing page. Sign in with the **code** from the email, because the link opens your browser.
