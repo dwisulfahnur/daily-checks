@@ -117,6 +117,7 @@ Then in Supabase, set *Site URL* to the deployed URL and add it to *Redirect URL
 
 - The Supabase URL and anon key come from `.env` at build time, the same as for the web build.
 - The desktop app opens on the sign-in screen instead of the landing page. Sign in with the **code** from the email, because the link opens your browser.
+- A checkmark icon sits in the menu bar while the app runs (menu: Open / Quit). Closing the window hides it; quit from the menu bar icon or with ⌘Q. The icon is `src-tauri/icons/tray.png`, generated from `src-tauri/tray-icon.svg` with `npx tauri icon src-tauri/tray-icon.svg -o <dir> -p 44`.
 - The desktop CSP lives in `src-tauri/tauri.conf.json` (`app.security.csp`), not `public/_headers`.
 - Bump `version` in `src-tauri/tauri.conf.json` for each release. Change `identifier` before your first public release, since macOS ties app data to it.
 - **Unsigned builds:** macOS blocks them when downloaded ("can't be opened" or "is damaged"). Users can allow them under **System Settings → Privacy & Security → Open Anyway**, or run `xattr -cr "/Applications/Daily Checks.app"`. To distribute publicly, sign and notarize with an Apple Developer ID ($99/year) by setting `APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD` and `APPLE_TEAM_ID` before `npm run desktop:build`.
