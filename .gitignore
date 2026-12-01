@@ -25,3 +25,10 @@ dist-ssr
 
 .env
 .env.local
+
+# Tauri desktop build output (also in src-tauri/.gitignore)
+src-tauri/target/
+src-tauri/gen/schemas/
+*.dmg
+*.exe
+*.msi
