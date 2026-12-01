@@ -57,7 +57,7 @@ VITE_SUPABASE_URL=https://<project-ref>.supabase.co   # Project Settings → API
 VITE_SUPABASE_ANON_KEY=<publishable / anon key>       # never the service_role / secret key
 ```
 
-Optional: `VITE_CONTACT_EMAIL` shows a contact address on the Privacy and Terms pages.
+Optional: `VITE_CONTACT_EMAIL` shows a contact address on the Privacy and Terms pages. `VITE_MAC_DOWNLOAD_URL` and `VITE_WINDOWS_DOWNLOAD_URL` turn on the landing page's download buttons, which show "Coming soon" until set.
 
 Only variables prefixed with `VITE_` are sent to the browser. Keep any other secrets, like the Resend key, unprefixed.
 

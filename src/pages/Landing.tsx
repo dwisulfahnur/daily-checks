@@ -1,6 +1,7 @@
 import { ArrowRight, CalendarDays, Flag, Flame, Heart, ListChecks, Mail, Repeat, Smartphone, Tags } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
+import DownloadSection from '../components/DownloadSection'
 import PublicLayout from '../components/PublicLayout'
 import ProgressRing from '../components/ProgressRing'
 import TaskItem from '../components/TaskItem'
@@ -100,6 +101,10 @@ export default function Landing() {
               </Link>
               <span className="text-sm text-slate-500 dark:text-slate-400">Sign in with your email. No password.</span>
             </div>
+            <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
+              Also for Mac, Windows and your phone.{' '}
+              <a href="#download" className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">Get the app</a>
+            </p>
           </div>
           <div className="mx-auto w-full max-w-md">
             <Demo />
@@ -141,6 +146,8 @@ export default function Landing() {
           ))}
         </ol>
       </section>
+
+      <DownloadSection />
 
       {/* CTA */}
       <section className="mx-auto max-w-5xl px-4 pt-4 pb-20">
