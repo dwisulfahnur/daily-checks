@@ -91,7 +91,7 @@ For offline development with Docker: `npx supabase start` applies the migration 
 src/core/    Pure TypeScript domain logic (types, dates, scheduling, streaks) + tests
 src/api/     Supabase data access
 src/hooks/   Auth context + React Query hooks (optimistic check/uncheck)
-src/pages/   Today, History, Categories, Login
+src/pages/   Today, History, Categories, Login, Landing, Legal
 src/components/
 ```
 
