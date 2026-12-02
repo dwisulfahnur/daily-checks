@@ -1,6 +1,6 @@
 use tauri::{
   menu::{Menu, MenuItem, PredefinedMenuItem},
-  AppHandle, Manager, WindowEvent,
+  AppHandle, Emitter, Manager, WindowEvent,
 };
 
 /// Bring the main window back (it is hidden, not destroyed, when closed).
@@ -26,14 +26,23 @@ pub fn run() {
 
       // Menu bar icon: declared in tauri.conf.json (`app.trayIcon`, a template image
       // macOS tints for light/dark menu bars); its menu is attached here.
+      let new_task = MenuItem::with_id(app, "new-task", "New Task…", true, None::<&str>)?;
       let open = MenuItem::with_id(app, "open", "Open Daily Checks", true, None::<&str>)?;
       let quit = MenuItem::with_id(app, "quit", "Quit Daily Checks", true, Some("CmdOrCtrl+Q"))?;
-      let menu = Menu::with_items(app, &[&open, &PredefinedMenuItem::separator(app)?, &quit])?;
+      let menu = Menu::with_items(
+        app,
+        &[&new_task, &open, &PredefinedMenuItem::separator(app)?, &quit],
+      )?;
 
       if let Some(tray) = app.tray_by_id("main") {
         tray.set_menu(Some(menu))?;
       }
       app.on_menu_event(|app, event| match event.id().as_ref() {
+        "new-task" => {
+          // The web app listens for this and opens the task form on Today.
+          show_main_window(app);
+          let _ = app.emit("new-task", ());
+        }
         "open" => show_main_window(app),
         "quit" => app.exit(0),
         _ => {}

@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { CalendarDays, CheckCircle2, Loader2, LogOut, Tags, Trash2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { NavLink, Navigate, Route, Routes } from 'react-router'
+import { NavLink, Navigate, Route, Routes, useNavigate } from 'react-router'
 import { deleteAccount } from './api/account'
 import { isSupabaseConfigured, supabase } from './api/supabaseClient'
 import Logo from './components/Logo'
@@ -14,7 +14,7 @@ import { Privacy, Terms } from './pages/Legal'
 import Login from './pages/Login'
 import Setup from './pages/Setup'
 import Today from './pages/Today'
-import { isDesktop } from './platform'
+import { isDesktop, onDesktopEvent } from './platform'
 
 const NAV = [
   { to: '/', label: 'Today', icon: CheckCircle2 },
@@ -53,6 +53,10 @@ export default function App() {
 }
 
 function AppShell({ email }: { email: string }) {
+  const navigate = useNavigate()
+  // "New Task…" in the desktop menu bar menu: go to Today and open the task form.
+  useEffect(() => onDesktopEvent('new-task', () => navigate('/', { state: { newTask: Date.now() } })), [navigate])
+
   return (
     <div className="mx-auto flex min-h-dvh max-w-2xl flex-col pb-24 sm:pb-8">
       <header className="sticky top-0 z-20 flex items-center gap-3 bg-slate-100/80 px-4 py-3 backdrop-blur-xl dark:bg-slate-950/80">

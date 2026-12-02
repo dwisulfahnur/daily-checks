@@ -1,6 +1,7 @@
 import { format } from 'date-fns'
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { AlertTriangle, ArrowRight, CalendarCheck, CalendarDays, Plus, Trash2 } from 'lucide-react'
+import { useLocation, useNavigate } from 'react-router'
 import DayHeader from '../components/DayHeader'
 import TaskForm from '../components/TaskForm'
 import TaskItem from '../components/TaskItem'
@@ -48,6 +49,21 @@ export default function Today() {
   const [filter, setFilter] = useState<string>('all')
   const [form, setForm] = useState<FormState>(null)
   const [quick, setQuick] = useState('')
+
+  // Another part of the app (the desktop menu bar "New Task…") asked to add a task for today.
+  const location = useLocation()
+  const navigate = useNavigate()
+  const newTaskRequest = (location.state as { newTask?: number } | null)?.newTask
+  const [handledRequest, setHandledRequest] = useState<number>()
+  if (newTaskRequest && newTaskRequest !== handledRequest) {
+    setHandledRequest(newTaskRequest)
+    setDate(today)
+    setForm({})
+  }
+  // Drop the request from history so Back doesn't reopen the form.
+  useEffect(() => {
+    if (newTaskRequest) navigate('.', { replace: true, state: null })
+  }, [newTaskRequest, navigate])
 
   const { data: tasks = [], isLoading: tLoading, error: tError } = useTasks()
   const { data: categories = [] } = useCategories()
