@@ -38,7 +38,7 @@ export default function Login() {
   }
 
   return (
-    <div className="relative grid min-h-dvh place-items-center overflow-hidden px-4">
+    <div className="relative grid min-h-dvh place-items-center overflow-hidden px-4 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
       <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-indigo-400/20 blur-3xl dark:bg-indigo-600/15" />
       <div className="relative w-full max-w-sm">
         <div className="mb-8 flex flex-col items-center text-center">

@@ -167,7 +167,7 @@ export default function Today() {
       <form onSubmit={quickAdd} className="card flex items-center gap-1 p-1.5 pl-3 focus-within:ring-4 focus-within:ring-indigo-500/15">
         <Plus className="size-5 shrink-0 text-slate-400" />
         <input
-          className="min-w-0 flex-1 bg-transparent px-1.5 py-2 text-[15px] outline-none placeholder:text-slate-400"
+          className="min-w-0 flex-1 bg-transparent px-1.5 py-2 text-base outline-none sm:text-[15px] placeholder:text-slate-400"
           placeholder={`Add a task for ${date === today ? 'today' : format(keyToDisplayDate(date), 'd MMM')}…`}
           aria-label="Quick add task"
           value={quick}

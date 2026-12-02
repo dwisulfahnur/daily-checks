@@ -28,10 +28,12 @@ body {
   @apply bg-slate-100/70 font-sans text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
   font-feature-settings: 'cv11', 'ss01';
   -webkit-tap-highlight-color: transparent;
+  /* Keep content clear of the notch in landscape (needs viewport-fit=cover). */
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
 }
 
 @utility input {
-  @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm shadow-xs outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 dark:border-slate-700/80 dark:bg-slate-900 dark:placeholder:text-slate-500;
+  @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base shadow-xs outline-none sm:text-sm transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 dark:border-slate-700/80 dark:bg-slate-900 dark:placeholder:text-slate-500;
 }
 
 @utility btn {

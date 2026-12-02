@@ -65,7 +65,7 @@ function AppShell({ email }: { email: string }) {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-2xl flex-col pb-24 sm:pb-8">
-      <header className="sticky top-0 z-20 flex items-center gap-3 bg-slate-100/80 px-4 py-3 backdrop-blur-xl dark:bg-slate-950/80">
+      <header className="sticky top-0 z-20 flex items-center gap-3 bg-slate-100/80 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 backdrop-blur-xl dark:bg-slate-950/80">
         <span className="flex items-center gap-2 text-[15px] font-semibold tracking-tight">
           <Logo className="size-7" />
           Daily Checks

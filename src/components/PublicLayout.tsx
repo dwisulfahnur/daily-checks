@@ -8,7 +8,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
   const { session } = useAuth()
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-20 bg-slate-100/80 backdrop-blur-xl dark:bg-slate-950/80">
+      <header className="sticky top-0 z-20 bg-slate-100/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl dark:bg-slate-950/80">
         <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
           <Link to="/" className="flex items-center gap-2 text-[15px] font-semibold tracking-tight">
             <Logo className="size-7" />
