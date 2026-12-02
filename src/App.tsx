@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { NavLink, Navigate, Route, Routes, useNavigate } from 'react-router'
 import { deleteAccount } from './api/account'
 import { isSupabaseConfigured, supabase } from './api/supabaseClient'
+import DesktopTraySync from './components/DesktopTraySync'
 import Logo from './components/Logo'
 import Modal from './components/Modal'
 import { useAuth } from './hooks/auth'
@@ -14,7 +15,7 @@ import { Privacy, Terms } from './pages/Legal'
 import Login from './pages/Login'
 import Setup from './pages/Setup'
 import Today from './pages/Today'
-import { isDesktop, onDesktopEvent } from './platform'
+import { invokeDesktop, isDesktop, onDesktopEvent } from './platform'
 
 const NAV = [
   { to: '/', label: 'Today', icon: CheckCircle2 },
@@ -24,6 +25,11 @@ const NAV = [
 
 export default function App() {
   const { session, loading } = useAuth()
+
+  // Desktop: the menu bar "Today's Tasks" submenu shows a sign-in hint while signed out.
+  useEffect(() => {
+    if (!loading && !session) invokeDesktop('set_tray_tasks', { tasks: null }).catch(console.error)
+  }, [loading, session])
 
   if (!isSupabaseConfigured) return <Setup />
   if (loading)
@@ -85,6 +91,8 @@ function AppShell({ email }: { email: string }) {
         </nav>
         <AccountMenu email={email} />
       </header>
+
+      {isDesktop && <DesktopTraySync />}
 
       <main className="flex-1 px-4 pt-1 pb-4">
         <Routes>
