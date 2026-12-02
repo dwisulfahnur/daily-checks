@@ -1,6 +1,6 @@
 [package]
 name = "daily-checks"
-version = "0.0.1"
+version = "0.0.2"
 description = "Daily Checks desktop app"
 authors = []
 license = ""
