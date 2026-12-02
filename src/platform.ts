@@ -1,5 +1,17 @@
-/** True when running inside the Tauri desktop app (macOS build) rather than a browser. */
-export const isDesktop = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window
+/** True inside any Tauri app (macOS, iOS) rather than a browser: no landing page, sign-in by code. */
+export const isNativeApp = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window
+
+/**
+ * True inside the Tauri iOS / Android app. iPads report a Mac user agent; touch support gives
+ * them away (only checked on "Macintosh", so Windows touchscreen laptops still count as desktop).
+ */
+export const isMobileApp =
+  isNativeApp &&
+  (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
+    (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))
+
+/** True inside the Tauri desktop app, which has the menu bar icon and its events. */
+export const isDesktop = isNativeApp && !isMobileApp
 
 /**
  * Subscribe to an event sent by the desktop app (e.g. from the menu bar menu).
