@@ -28,7 +28,7 @@ description: Commit changes in this repo as small, focused Conventional Commits 
    | `ci` | CI workflows |
    | `chore` | Housekeeping (gitignore, config, cleanup) |
 
-   Scopes used in this repo: `desktop` (Tauri app in `src-tauri/`), `landing`, `auth`, `today`, `history`, `categories`, `db` (Supabase migrations), `release`, `deploy`. Omit the scope when nothing fits.
+   Scopes used in this repo: `desktop` (Tauri macOS app in `src-tauri/`), `ios` (Tauri iOS app, `src-tauri/gen/apple/`), `landing`, `auth`, `today`, `history`, `categories`, `db` (Supabase migrations), `release`, `deploy`. Omit the scope when nothing fits.
 
 4. **Summary style:** imperative mood ("add", not "added"/"adds"), lowercase after the colon, no trailing period, at most 72 characters for the whole line.
 5. **Breaking changes:** mark with `!` after the type/scope, e.g. `feat(db)!: rename tasks.date to tasks.due_date`.
