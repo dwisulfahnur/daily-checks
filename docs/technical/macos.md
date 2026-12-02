@@ -1,0 +1,98 @@
+# macOS app
+
+[← Docs home](../README.md) · [Technical docs](README.md)
+
+[`src-tauri/`](../../src-tauri/) wraps the web build in a native window using Tauri v2 and the system WebKit. The DMG is about 3 MB.
+
+## Requirements
+
+- Rust: `curl https://sh.rustup.rs -sSf | sh`
+- For universal (Apple Silicon + Intel) builds: `rustup target add x86_64-apple-darwin`
+- `.env` with the Supabase variables — they're baked in at build time, as for the web
+
+## Commands
+
+| Command | Does |
+|---|---|
+| `npm run desktop:dev` | Run the app against the Vite dev server, with live reload |
+| `npm run desktop:build` | Build an Apple Silicon DMG in `src-tauri/target/release/bundle/dmg/` |
+| `npm run desktop:build:universal` | One DMG for Apple Silicon and Intel |
+| `npm run release -- patch` | Full signed release to GitHub — see [Releasing](releasing.md) |
+
+## What's different from the web
+
+- Opens on the **sign-in screen** instead of the landing page, and signs in with the **code** from the email.
+- **Closing the window hides it**; the app keeps running in the menu bar. Click the Dock icon or use the menu bar to bring it back. Quit with ⌘Q or **Quit Daily Checks**.
+- Window: 1000×760, minimum 380×560. Requires macOS 11+.
+
+## Menu bar icon
+
+A checkmark icon sits in the menu bar while the app runs. Its menu:
+
+```
+Today's Tasks (3/5)  ▸   ☑ Water plants
+                         ☐ Standup  ·  09:30
+                         …
+───────────
+New Task…
+Open Daily Checks
+───────────
+Quit Daily Checks        ⌘Q
+```
+
+- **Today's Tasks** lists today's tasks with checkmarks; clicking one checks or unchecks it. It shows "Loading…", "Sign in to see your tasks" or "Nothing scheduled today" when there's nothing to list. After 30 tasks, a "N more in the app…" item opens the window.
+- **New Task…** opens the window on Today with the new-task form open.
+- The list refreshes when you change tasks in the app, every 2 minutes (to pick up changes from other devices), and at midnight.
+
+The icon is a template image, so macOS tints it for light and dark menu bars. Source: `src-tauri/tray-icon.svg` → `src-tauri/icons/tray.png` (44×44):
+
+```bash
+npx tauri icon src-tauri/tray-icon.svg -o <tmp-dir> -p 44   # then copy the 44px PNG to icons/tray.png
+```
+
+The tray is declared in `tauri.conf.json` under `app.trayIcon`. Keep it there: the Tauri CLI rewrites the `tauri` crate's Cargo features from the config, and the tray only gets compiled in when the config declares it.
+
+## How the menu bar talks to the web app
+
+The menu lives in Rust (`src-tauri/src/lib.rs`, module `desktop`), but the tasks live in the web app. They exchange messages:
+
+| Direction | Message | Purpose |
+|---|---|---|
+| Web → Rust | command `set_tray_tasks({ tasks })` | Rebuild the menu. `tasks: null` means signed out |
+| Rust → Web | event `toggle-task` (task id) | A task was clicked in the menu |
+| Rust → Web | event `new-task` | **New Task…** was clicked |
+
+On the web side:
+
+- `src/components/DesktopTraySync.tsx` (mounted only when `isDesktop`) computes today's tasks, sends them with `set_tray_tasks`, and handles `toggle-task` using the same optimistic toggle as the UI.
+- `AppShell` in `src/App.tsx` listens for `new-task` and navigates to Today with `state: { newTask }`, which `src/pages/Today.tsx` turns into an open form.
+
+All menu bar code is behind `#[cfg(desktop)]`, so the iOS build doesn't include it ([iOS app](ios.md)).
+
+## App icon
+
+`src-tauri/app-icon.svg` is the source for `src-tauri/icons/*` (macOS style: a rounded square with transparent margins):
+
+```bash
+npx tauri icon src-tauri/app-icon.svg
+```
+
+## Configuration (`src-tauri/tauri.conf.json`)
+
+| Key | Value / note |
+|---|---|
+| `identifier` | `app.dailychecks.desktop`. macOS ties app data to it — don't change it after release |
+| `version` | Bumped by `npm run release`; keep it equal to `package.json` |
+| `app.security.csp` | The app's CSP (allows Supabase and Tauri IPC). Keep in sync with `public/_headers` |
+| `bundle.targets` | `app`, `dmg` |
+| `bundle.macOS.minimumSystemVersion` | `11.0` |
+
+## Unsigned builds
+
+macOS blocks unsigned apps that were downloaded ("can't be opened" / "is damaged"). For local testing, allow it under **System Settings → Privacy & Security → Open Anyway**, or run:
+
+```bash
+xattr -cr "/Applications/Daily Checks.app"
+```
+
+Public downloads should be signed and notarized — see [Releasing](releasing.md).
