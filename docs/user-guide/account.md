@@ -44,7 +44,9 @@ Go to **Settings** → **Sign out**. Your tasks stay in your account. The app go
 
 ## Delete your account
 
-Go to **Settings** → **Delete account**, type `DELETE` and confirm.
+Go to **Settings** → **Delete account** and choose **Email me a code**. Enter the 6-digit code from the email and choose **Delete forever**.
+
+The code makes sure it's really you. If it's wrong or more than an hour old, choose **Send a new code**.
 
 This permanently deletes your account and **all** your categories, tasks and history. It can't be undone.
 

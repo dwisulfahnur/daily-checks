@@ -130,7 +130,7 @@ Ready-to-paste text for every field (name, subtitle, description, keywords, priv
 | Guideline | What to check |
 |---|---|
 | 2.1 App completeness | The reviewer could sign in: test the review mailbox right before submitting |
-| 5.1.1(v) Account deletion | **Delete account** in the app works; needs migration `0003_delete_account.sql` ([Supabase setup](supabase.md)) |
+| 5.1.1(v) Account deletion | **Delete account** in the app works; needs migrations `0003` and `0004` ([Supabase setup](supabase.md)). It emails a code, so the reviewer needs the review mailbox for this too |
 | 4.2 Minimum functionality | Apple may reject apps that feel like a website in a wrapper. Point out native features in the notes: Mac menu bar checklist, window that keeps running in the menu bar, safe-area-aware iPhone UI |
 | 2.3 Accurate metadata | Screenshots show the real app, no mentions of other platforms' stores |
 

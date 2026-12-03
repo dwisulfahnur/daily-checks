@@ -1,7 +1,7 @@
 import { AlertTriangle, CloudCheck, HardDrive, Loader2, LogOut, RefreshCw, Trash2 } from 'lucide-react'
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
-import { deleteAccount } from '../api/account'
+import { deleteAccount, sendDeleteCode } from '../api/account'
 import { supabase } from '../api/supabaseClient'
 import Modal from '../components/Modal'
 import SignInForm from '../components/SignInForm'
@@ -117,15 +117,35 @@ function SignedIn({ email }: { email: string }) {
 }
 
 function DeleteAccount({ email, onClose }: { email: string; onClose: () => void }) {
-  const [typed, setTyped] = useState('')
+  const [step, setStep] = useState<'confirm' | 'code'>('confirm')
+  const [code, setCode] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const run = async () => {
+  const sendCode = async () => {
     setBusy(true)
     setError(null)
     try {
-      await deleteAccount()
+      await sendDeleteCode()
+      setCode('')
+      setStep('code')
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Something went wrong')
+    }
+    setBusy(false)
+  }
+
+  const run = async (e: FormEvent) => {
+    e.preventDefault()
+    setBusy(true)
+    setError(null)
+    try {
+      if (!(await deleteAccount(code))) {
+        setError('That code is wrong or has expired. Send a new code and try again.')
+        setCode('')
+        setBusy(false)
+        return
+      }
       // Signing out switches the app back to this device's (empty) data and clears the cache.
       await supabase.auth.signOut({ scope: 'local' })
     } catch (e) {
@@ -140,17 +160,43 @@ function DeleteAccount({ email, onClose }: { email: string; onClose: () => void 
         <p className="text-slate-600 dark:text-slate-300">
           This permanently deletes <span className="font-medium text-slate-900 dark:text-white">{email}</span> with all categories, tasks and history. It can't be undone.
         </p>
-        <div>
-          <label className="label" htmlFor="confirm-delete">Type DELETE to confirm</label>
-          <input id="confirm-delete" className="input" autoComplete="off" value={typed} onChange={(e) => setTyped(e.target.value)} />
-        </div>
-        {error && <p className="text-red-600 dark:text-red-400">{error}</p>}
-        <div className="flex justify-end gap-2">
-          <button className="btn-ghost" onClick={onClose}>Cancel</button>
-          <button className="btn bg-red-600 text-white hover:bg-red-500" disabled={typed !== 'DELETE' || busy} onClick={run}>
-            {busy && <Loader2 className="size-4 animate-spin" />} Delete forever
-          </button>
-        </div>
+        {step === 'confirm' ? (
+          <>
+            <p className="text-slate-600 dark:text-slate-300">To make sure it's you, we'll email a 6-digit code to this address.</p>
+            {error && <p className="text-red-600 dark:text-red-400">{error}</p>}
+            <div className="flex justify-end gap-2">
+              <button className="btn-ghost" onClick={onClose}>Cancel</button>
+              <button className="btn bg-red-600 text-white hover:bg-red-500" disabled={busy} onClick={sendCode}>
+                {busy && <Loader2 className="size-4 animate-spin" />} Email me a code
+              </button>
+            </div>
+          </>
+        ) : (
+          <form onSubmit={run} className="space-y-4">
+            <div>
+              <label className="label" htmlFor="delete-code">Code from the email</label>
+              <input
+                id="delete-code"
+                className="input tracking-[0.3em]"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                autoFocus
+                maxLength={10}
+                placeholder="123456"
+                value={code}
+                onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
+              />
+            </div>
+            {error && <p className="text-red-600 dark:text-red-400">{error}</p>}
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              <button type="button" className="btn-ghost mr-auto text-xs" disabled={busy} onClick={sendCode}>Send a new code</button>
+              <button type="button" className="btn-ghost" onClick={onClose}>Cancel</button>
+              <button className="btn bg-red-600 text-white hover:bg-red-500" disabled={code.length < 6 || busy}>
+                {busy && <Loader2 className="size-4 animate-spin" />} Delete forever
+              </button>
+            </div>
+          </form>
+        )}
       </div>
     </Modal>
   )

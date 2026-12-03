@@ -63,6 +63,8 @@ Supabase's built-in email sender is for testing only and heavily rate-limited, s
    <p>Or <a href="{{ .ConfirmationURL }}">click here to sign in</a>.</p>
    ```
 
+   Also check **Reauthentication**: it must contain `{{ .Token }}` (the default does). It's the code for **Delete account**.
+
    The code is how the macOS and iOS apps sign in: there, the email link would open the browser instead of the app. `verifyOtp({ type: 'email' })` accepts the code from either email.
 
 The Resend key lives only in the Supabase dashboard. It never goes in `.env` or the repo.
