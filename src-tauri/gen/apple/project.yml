@@ -52,8 +52,8 @@ targets:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-        CFBundleShortVersionString: 0.0.2
-        CFBundleVersion: "0.0.2"
+        CFBundleShortVersionString: 0.0.4
+        CFBundleVersion: "0.0.4"
     entitlements:
       path: daily-checks_iOS/daily-checks_iOS.entitlements
     scheme:
