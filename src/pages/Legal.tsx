@@ -8,7 +8,7 @@ const UPDATED = 'November 25, 2026'
 export function Page({ title, updated = true, children }: { title: string; updated?: boolean; children: ReactNode }) {
   return (
     <PublicLayout>
-      <article className="mx-auto max-w-2xl px-4 py-12 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300 [&_h2]:mt-8 [&_h2]:mb-2 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-slate-900 dark:[&_h2]:text-white [&_li]:mt-1 [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5">
+      <article className="mx-auto max-w-3xl px-4 py-12 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300 [&_h2]:mt-8 [&_h2]:mb-2 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-slate-900 dark:[&_h2]:text-white [&_li]:mt-1 [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5">
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{title}</h1>
         {updated && <p className="text-sm text-slate-500">Last updated {UPDATED}</p>}
         {children}
