@@ -30,7 +30,7 @@ security find-identity -v | grep -E "Apple Distribution|3rd Party Mac Developer 
 
 ### 2. App ID
 
-On [developer.apple.com → Identifiers](https://developer.apple.com/account/resources/identifiers/list), add an **App ID** (type *App*) with the explicit bundle ID `app.dailychecks`. One App ID covers both iOS and macOS. No extra capabilities are needed.
+On [developer.apple.com → Identifiers](https://developer.apple.com/account/resources/identifiers/list), add an **App ID** (type *App*) with the explicit bundle ID `app.dailychecks`. One App ID covers both iOS and macOS. Under **Capabilities**, enable **Associated Domains** (for the iPhone app's sign-in links, see [iOS app](ios.md#sign-in-links-universal-links)). Existing provisioning profiles don't include a newly enabled capability: regenerate them afterwards. Xcode's automatic signing does this for iOS on the next build.
 
 ### 3. Mac App Store provisioning profile
 

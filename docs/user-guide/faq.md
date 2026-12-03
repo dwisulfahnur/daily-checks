@@ -11,7 +11,10 @@ No. Without one, your tasks are saved only on this device. Sign in from **Settin
 Wait a minute and check your spam or junk folder. Make sure the email address is spelled correctly, then try again.
 
 ### The link opened my browser instead of the app
-That's expected in the Mac app, the iPhone app and home-screen apps. Type the **6-digit code** from the same email into the app instead.
+The Mac and iPhone apps open the link themselves when it's tapped on the same device. If it opened in the browser instead (an older app version, the Mac app outside the Applications folder, a home-screen web app, or a mail app that blocks app links), type the **6-digit code** from the same email into the app.
+
+### "This sign-in link didn't work"
+A link only works once, and only on the device and in the app or browser where you asked for it. Type the **6-digit code** from the same email instead, or request a new email.
 
 ### The code doesn't work
 Codes expire after a short while and only the newest one works. Request a new code and use it right away.

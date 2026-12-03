@@ -55,7 +55,7 @@ The phone loads the dev server over Wi-Fi: `tauri ios dev` passes the Mac's LAN 
 
 ## What's different on iOS
 
-- Same as macOS: sign-in screen instead of the landing page, code-only sign-in.
+- Same as macOS: no landing page. Sign in with the code or the email link (see below).
 - **No menu bar features.** The Rust tray, menu and hide-on-close code is compiled only for desktop (`#[cfg(desktop)]`). On iOS, `set_tray_tasks` is an empty stub, and the web app doesn't call it because `isDesktop` is false (see [Architecture](architecture.md#platform-detection-srcplatformts)).
 - Layout respects the notch and home indicator (`viewport-fit=cover` + safe-area insets), and inputs are 16px so iOS doesn't zoom in on focus.
 
@@ -78,3 +78,18 @@ Don't run `npx tauri icon` on this SVG without `-o`: it would overwrite the macO
 iPhone apps can't be downloaded from a website; they go through Apple. The app is iPhone only, with bundle ID `app.dailychecks`. Certificates, App Store Connect, build and upload (`npm run appstore -- ios --upload`) and review: see [App Store](app-store.md).
 
 Problems? See [Troubleshooting → iOS](troubleshooting.md#ios).
+
+## Sign-in links (Universal Links)
+
+Sign-in emails requested in the iPhone app link to `https://daily-checks.app/auth/callback?code=…`. iOS opens that link in the app instead of Safari, and the app finishes the sign-in ([Supabase → Sign-in flow](supabase.md#sign-in-flow)).
+
+| Piece | Where |
+|---|---|
+| Link pattern | `tauri.conf.json` → `plugins.deep-link.mobile` (host `daily-checks.app`, path `/auth/callback`) |
+| Entitlement | `com.apple.developer.associated-domains` = `applinks:daily-checks.app` in `gen/apple/daily-checks_iOS/daily-checks_iOS.entitlements` |
+| Website file | [`public/.well-known/apple-app-site-association`](../../public/.well-known/apple-app-site-association), app ID `9Y249293ZB.app.dailychecks`, served as JSON (`public/_headers`) |
+| App ID capability | developer.apple.com → Identifiers → `app.dailychecks` → **Associated Domains** enabled (see [App Store](app-store.md#2-app-id)) |
+
+- Check the file Apple sees: `curl -v https://app-site-association.cdn-apple.com/a/v1/daily-checks.app`. Apple's CDN caches it, so a change can take a while to show up.
+- Universal Links only open the app when they're **tapped** in another app, like Mail. Pasting the link into Safari's address bar opens the website.
+- Test on a device (or the simulator) with the app installed, after the website with the file is deployed.

@@ -31,8 +31,11 @@ The app uses a cloud Supabase project for the database and sign-in. The schema i
 ## 2. Auth settings
 
 - **Authentication → URL Configuration**
-  - *Site URL*: your deployed URL (use `http://localhost:5173` while developing).
-  - *Redirect URLs*: exact URLs only — the deployed URL and `http://localhost:5173`. Avoid broad wildcards.
+  - *Site URL*: the live website, `https://daily-checks.app`. Don't leave it on localhost: Supabase falls back to it for any link whose redirect isn't allowed, and the email link then points at `localhost`.
+  - *Redirect URLs*: exact URLs only, no broad wildcards. Every sign-in link target must be listed (see [Sign-in flow](#sign-in-flow)):
+    - `https://daily-checks.app/auth/callback` (website and iPhone app)
+    - `dailychecks://auth/callback` (Mac app)
+    - `http://localhost:5173/auth/callback` (development)
 - **Email OTP expiry**: about 15 minutes.
 - **Sign-ups**
   - Public service: keep *Allow new users to sign up* on, raise *Rate Limits → emails sent per hour* to fit your Resend plan, and consider CAPTCHA (Turnstile) under *Attack Protection* (needs CSP changes in `public/_headers` and `src-tauri/tauri.conf.json`).
@@ -65,18 +68,29 @@ Supabase's built-in email sender is for testing only and heavily rate-limited, s
 
    Also check **Reauthentication**: it must contain `{{ .Token }}` (the default does). It's the code for **Delete account**.
 
-   The code is how the macOS and iOS apps sign in: there, the email link would open the browser instead of the app. `verifyOtp({ type: 'email' })` accepts the code from either email.
+   `{{ .ConfirmationURL }}` leads to the redirect URL the app asked for (see below). `verifyOtp({ type: 'email' })` accepts the code from either email.
 
 The Resend key lives only in the Supabase dashboard. It never goes in `.env` or the repo.
 
 ## Sign-in flow
 
-| Where | What the user does |
-|---|---|
-| Web browser | Click the link **or** type the code |
-| macOS / iOS app | Type the code (the app sends no redirect URL) |
+`signInWithOtp` sends one email with a link and a code. The client uses the **PKCE** flow (`flowType: 'pkce'` in `src/api/supabaseClient.ts`). The link carries a one-time code that only the browser or app that requested the email can exchange, because only it holds the matching secret. Another app that intercepts the link gets nothing.
 
-Both use `supabase.auth.signInWithOtp`, then `verifyOtp` for the code. See `src/pages/Login.tsx`.
+| Where the email was requested | Link goes to (`emailRedirectTo`) | Opens |
+|---|---|---|
+| Web browser | `<this site>/auth/callback` | The site |
+| iPhone app | `https://daily-checks.app/auth/callback` | The app, as a Universal Link. Without the app, the site, which can't finish the sign-in |
+| Mac app | `dailychecks://auth/callback` | The installed app (custom URL scheme) |
+
+`src/api/authLinks.ts` builds these URLs and parses them when they come back.
+
+- **Browser:** `/auth/callback` (`src/pages/AuthCallback.tsx`) exchanges the code with `exchangeCodeForSession`. `detectSessionInUrl` is off, so this page is the only place the code is exchanged.
+- **Native apps:** the deep-link plugin hands the URL to `src/components/DeepLinkSignIn.tsx`, which routes it to the same page.
+- **Code:** typing the code (`verifyOtp`) always works, on any device. It's the fallback when the email is read somewhere other than where it was requested, which the callback page also explains.
+
+Native setup:
+- Universal Links: [iOS app](ios.md#sign-in-links-universal-links).
+- URL scheme: [macOS app](macos.md#sign-in-links).
 
 ## Optional: local Supabase
 

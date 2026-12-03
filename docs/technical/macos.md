@@ -21,7 +21,7 @@
 
 ## What's different from the web
 
-- Opens on the **sign-in screen** instead of the landing page, and signs in with the **code** from the email.
+- Opens on Today instead of the landing page. Signs in from Settings with the email's **code** or **link** (see [Sign-in links](#sign-in-links)).
 - **Closing the window hides it**; the app keeps running in the menu bar. Click the Dock icon or use the menu bar to bring it back. Quit with ⌘Q or **Quit Daily Checks**.
 - Window: 1000×760, minimum 380×560. Requires macOS 11+.
 
@@ -96,3 +96,12 @@ xattr -cr "/Applications/Daily Checks.app"
 ```
 
 Public downloads should be signed and notarized — see [Releasing](releasing.md).
+
+## Sign-in links
+
+Sign-in emails requested in the Mac app link to `dailychecks://auth/callback?code=…`. The scheme is registered in `tauri.conf.json` → `plugins.deep-link.desktop.schemes`, which puts `CFBundleURLTypes` in the app's Info.plist. Clicking the link opens the app (showing its window if it was hidden in the menu bar), and `DeepLinkSignIn` finishes the sign-in ([Supabase → Sign-in flow](supabase.md#sign-in-flow)).
+
+- macOS only registers the scheme for a **bundled app**, ideally installed in `/Applications`. Under `npm run desktop:dev` the link does nothing; use the code.
+- Test with `open 'dailychecks://auth/callback?code=test'`: the app should come forward and show "This sign-in link didn't work".
+- Some mail apps (e.g. Gmail in a browser) warn about or block non-`https` links. Apple Mail opens them. The code always works.
+- No sandbox entitlement is needed for a URL scheme, so the Mac App Store build works the same.

@@ -67,6 +67,7 @@ Only `AuthProvider` (`src/hooks/auth.tsx`) switches mode, and it clears the TanS
 | `/categories` | Categories |
 | `/settings` | Settings: account, sign in / sign out, upload status, delete account |
 | `/login` | Standalone sign-in page (redirects to `/` when signed in) |
+| `/auth/callback` | Where emailed sign-in links land; finishes the sign-in ([Supabase → Sign-in flow](supabase.md#sign-in-flow)) |
 | `/privacy`, `/terms` | Legal pages |
 | `/support` | Public help page with FAQ and contact; the App Store Support URL |
 
@@ -78,7 +79,7 @@ The same bundle runs in a browser, the macOS app and the iOS app. Three flags de
 
 | Flag | True in | Controls |
 |---|---|---|
-| `isNativeApp` | macOS and iOS apps (Tauri) | Never shows Landing; code-only sign-in; no "Back to home" link |
+| `isNativeApp` | macOS and iOS apps (Tauri) | Never shows Landing; sign-in links arrive as deep links (`DeepLinkSignIn`); no "Back to home" link |
 | `isMobileApp` | iOS / Android app | — (used to derive `isDesktop`) |
 | `isDesktop` | macOS app (and future Windows/Linux) | Menu bar icon sync and its events |
 

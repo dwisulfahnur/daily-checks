@@ -46,3 +46,7 @@ The native apps don't use this file; their CSP is in `src-tauri/tauri.conf.json`
 ## Landing page
 
 Signed-out visitors on the web see `src/pages/Landing.tsx`, including the **Get it on every device** download section (`src/components/DownloadSection.tsx`). It highlights the card for the visitor's platform and shows "Coming soon" for any platform whose download URL isn't set.
+
+## Apple app site association
+
+[`public/.well-known/apple-app-site-association`](../../public/.well-known/apple-app-site-association) lets the iPhone app open sign-in links (`/auth/callback`) on this domain ([iOS app](ios.md#sign-in-links-universal-links)). It must be served at exactly `https://daily-checks.app/.well-known/apple-app-site-association`, over HTTPS, as JSON with no redirect. `public/_headers` sets its `Content-Type`.

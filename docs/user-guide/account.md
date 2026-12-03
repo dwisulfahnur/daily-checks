@@ -26,9 +26,9 @@ Daily Checks has no passwords. You sign in with your email:
 
 | Where you're signing in | Use |
 |---|---|
-| Browser on the same device as your email | The link or the code |
-| Mac app, iPhone app, or home-screen app | **The code** — the link would open your browser instead of the app |
-| A different device than where you read email | **The code** |
+| Browser, Mac app or iPhone app, on the device where you read your email | The link or the code. The link opens the app you signed in from |
+| Home-screen web app on iPhone | **The code**, because the link opens Safari instead |
+| A different device or browser than where you read email | **The code**. A link only works where you asked for it |
 
 Everyone starts with three categories: 🏠 Home, 💼 Office and 🚀 Personal Project.
 
