@@ -4,7 +4,7 @@
 
 ## Use it without an account
 
-You don't need an account. Open the app and start adding tasks. Until you sign in, everything is saved **only on this device** (in this browser, or in this app). It doesn't sync, and clearing your browser data deletes it.
+You don't need an account. Open the app and start adding tasks. If you're on the sign-in screen, choose **Continue without an account**. Until you sign in, everything is saved **only on this device** (in this browser, or in this app). It doesn't sync, and clearing your browser data deletes it.
 
 ## Sign in to back up and sync
 

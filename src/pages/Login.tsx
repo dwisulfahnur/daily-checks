@@ -1,5 +1,6 @@
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Link, useNavigate } from 'react-router'
+import { markStarted } from '../api/localStore'
 import Logo from '../components/Logo'
 import SignInForm from '../components/SignInForm'
 import { isNativeApp } from '../platform'
@@ -21,8 +22,14 @@ export default function Login() {
         <div className="card p-6 shadow-xl shadow-slate-900/5">
           <SignInForm onSignedIn={() => navigate('/', { replace: true })} />
         </div>
+        <div className="mt-5 text-center">
+          <Link to="/" replace onClick={markStarted} className="btn-ghost mx-auto flex w-fit text-sm">
+            Continue without an account <ArrowRight className="size-4" />
+          </Link>
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Your tasks stay on this device. Sign in later from Settings to sync.</p>
+        </div>
         {!isNativeApp && (
-          <Link to="/" className="btn-ghost mx-auto mt-6 flex w-fit text-xs">
+          <Link to="/" className="btn-ghost mx-auto mt-4 flex w-fit text-xs">
             <ArrowLeft className="size-3.5" /> Back to home
           </Link>
         )}
