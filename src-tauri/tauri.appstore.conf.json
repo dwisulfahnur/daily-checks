@@ -1,0 +1,12 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "bundle": {
+    "targets": ["app"],
+    "macOS": {
+      "entitlements": "./appstore/Entitlements.plist",
+      "files": {
+        "embedded.provisionprofile": "./appstore/DailyChecks_Mac_App_Store.provisionprofile"
+      }
+    }
+  }
+}
