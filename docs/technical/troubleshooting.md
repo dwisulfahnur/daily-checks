@@ -8,7 +8,7 @@
 Check **Supabase → Logs → Auth Logs** for the SMTP error. Usual causes: the sender address isn't on the Resend-verified domain, the SMTP username isn't `resend`, or the API key is wrong. See [Supabase setup](supabase.md#3-sign-in-email-through-resend).
 
 **The email has a link but no code**
-Add `{{ .Token }}` to the Magic Link template. The native apps can only sign in with the code.
+Add `{{ .Token }}` to both the **Magic Link** and the **Confirm signup** templates. A first sign-in with a new email uses Confirm signup ("Confirm your signup"), so it's easy to miss. The native apps can only sign in with the code.
 
 **The email link opens the browser instead of the app**
 Expected on macOS, iOS and the installed PWA. Type the code instead.
