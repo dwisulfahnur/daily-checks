@@ -17,8 +17,8 @@
 |---|---|---|
 | Web | Static site on Cloudflare Workers (or Vercel) | [Web deploy](deploy-web.md) |
 | Phone (PWA) | "Add to Home Screen" from the browser | [Web deploy](deploy-web.md#pwa) |
-| macOS | Tauri app, DMG from GitHub Releases, menu bar icon | [macOS app](macos.md) |
-| iOS | Tauri app via TestFlight / App Store | [iOS app](ios.md) |
+| macOS | Tauri app: DMG from GitHub Releases or the Mac App Store, menu bar icon | [macOS app](macos.md), [App Store](app-store.md) |
+| iOS | Tauri app via TestFlight / App Store | [iOS app](ios.md), [App Store](app-store.md) |
 | Windows | Not built yet (shown as "Coming soon" on the landing page) | — |
 
 All platforms run the same web build (`dist/`); the native apps wrap it in the system WebView.

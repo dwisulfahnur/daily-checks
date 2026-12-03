@@ -81,7 +81,7 @@ npx tauri icon src-tauri/app-icon.svg
 
 | Key | Value / note |
 |---|---|
-| `identifier` | `app.dailychecks.desktop`. macOS ties app data to it — don't change it after release |
+| `identifier` | `app.dailychecks`, shared with the iOS and Mac App Store apps. macOS ties app data (the sign-in session) to it — don't change it again. Versions up to 0.0.4 used `app.dailychecks.desktop`, so their users sign in once after updating |
 | `version` | Bumped by `npm run release`; keep it equal to `package.json` |
 | `app.security.csp` | The app's CSP (allows Supabase and Tauri IPC). Keep in sync with `public/_headers` |
 | `bundle.targets` | `app`, `dmg` |

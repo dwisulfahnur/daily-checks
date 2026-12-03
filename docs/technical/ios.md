@@ -44,13 +44,7 @@ A **debug** build loads pages from the Vite dev server, so `npm run dev` must be
 ## Run on a real iPhone
 
 1. Xcode → *Settings → Accounts*: sign in with your Apple ID (team `9Y249293ZB`). Xcode creates an **Apple Development** certificate.
-2. In `src-tauri/tauri.conf.json`, add the team under `bundle`:
-
-   ```json
-   "iOS": { "developmentTeam": "9Y249293ZB" }
-   ```
-
-   (or set `APPLE_DEVELOPMENT_TEAM` in the environment).
+2. The team is already set in `src-tauri/tauri.conf.json` under `bundle.iOS.developmentTeam` (`9Y249293ZB`).
 3. Connect the phone, enable *Developer Mode* on it, and run:
 
    ```bash
@@ -81,13 +75,6 @@ Don't run `npx tauri icon` on this SVG without `-o`: it would overwrite the macO
 
 ## Publishing (TestFlight / App Store)
 
-iPhone apps can't be downloaded from a website; they go through Apple.
-
-1. **Bundle ID.** The project currently uses `app.dailychecks.desktop`. It becomes permanent once registered in App Store Connect. To use a different iOS ID, set it in a `src-tauri/tauri.ios.conf.json` override and regenerate with `npx tauri ios init` **before** registering.
-2. **Certificates.** iOS needs **Apple Distribution** (plus Apple Development for devices) and provisioning profiles. The **Developer ID** certificate used for the Mac DMG does not work for iOS.
-3. **Build:** `npx tauri ios build` produces an `.ipa` to upload with Xcode's Organizer or Transporter.
-4. **Review requirements:**
-   - In-app account deletion (guideline 5.1.1(v)) — provided by **Delete account**, which needs migration `0003_delete_account.sql` applied ([Supabase setup](supabase.md)).
-   - Apple may reject apps that are only a website in a wrapper (guideline 4.2). Native touches help.
+iPhone apps can't be downloaded from a website; they go through Apple. The app is iPhone only, with bundle ID `app.dailychecks`. Certificates, App Store Connect, build and upload (`npm run appstore -- ios --upload`) and review: see [App Store](app-store.md).
 
 Problems? See [Troubleshooting → iOS](troubleshooting.md#ios).

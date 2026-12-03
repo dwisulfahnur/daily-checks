@@ -26,7 +26,8 @@ For developers working on Daily Checks. Looking for how to *use* the app? See th
 |---|---|
 | [Web deploy](deploy-web.md) | Cloudflare Workers / Vercel, security headers, PWA |
 | [macOS app](macos.md) | Tauri desktop app, menu bar icon, building a DMG |
-| [iOS app](ios.md) | Tauri iOS project, simulator, device, App Store |
+| [iOS app](ios.md) | Tauri iOS project, simulator, device |
+| [App Store](app-store.md) | Publishing the iPhone and Mac apps: certificates, build, upload, review |
 | [Releasing](releasing.md) | Signing, notarization, `npm run release` |
 
 ## Working on the code

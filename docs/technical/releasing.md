@@ -2,7 +2,7 @@
 
 [← Docs home](../README.md) · [Technical docs](README.md)
 
-This page covers the **macOS** release to GitHub. The web app deploys itself on every push to `main` ([Web deploy](deploy-web.md)); iOS goes through App Store Connect ([iOS app](ios.md#publishing-testflight--app-store)).
+This page covers the **macOS** release to GitHub. The web app deploys itself on every push to `main` ([Web deploy](deploy-web.md)); the App Store builds for iPhone and Mac have their own script ([App Store](app-store.md)).
 
 ## One command
 
