@@ -33,3 +33,11 @@ src-tauri/gen/schemas/
 *.exe
 *.msi
 release/
+
+# App Store: build output, provisioning profiles and keys
+*.pkg
+*.ipa
+*.provisionprofile
+*.mobileprovision
+*.p8
+*.p12
