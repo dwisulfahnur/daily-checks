@@ -13,7 +13,8 @@ The app uses a cloud Supabase project for the database and sign-in. The schema i
    |---|---|
    | `0001_init.sql` | Tables, enums, indexes, Row Level Security, signup trigger (profile + default categories) |
    | `0002_hardening.sql` | Value checks (color, icon, notes, weekdays, timezone), revokes anon access |
-   | `0003_delete_account.sql` | `delete_account()` RPC used by **Delete account** in the account menu |
+   | `0003_delete_account.sql` | `delete_account()` RPC without a code, still used by app builds up to 0.0.4. Drop it with a new migration once no shipped build calls it |
+   | `0004_delete_account_reauth.sql` | `delete_account(code)`: **Delete account** in Settings only works with a code emailed by `supabase.auth.reauthenticate()` |
 
    Either paste each file into **SQL Editor**, or use the CLI:
 
@@ -25,7 +26,7 @@ The app uses a cloud Supabase project for the database and sign-in. The schema i
 
 3. Copy the project URL and **anon / publishable** key into `.env` ([Getting started](getting-started.md#2-configure-env)).
 
-> `0003_delete_account.sql` is required for the iOS App Store: Apple rejects apps that create accounts but can't delete them in-app.
+> `0003` and `0004` are required for the iOS App Store: Apple rejects apps that create accounts but can't delete them in-app.
 
 ## 2. Auth settings
 

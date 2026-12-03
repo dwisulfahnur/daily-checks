@@ -105,4 +105,4 @@ All four tables have RLS enabled. Each policy allows a row only when it belongs 
 | Function | Called by | Does |
 |---|---|---|
 | `handle_new_user()` | Trigger on `auth.users` insert | Creates the profile and the three starter categories. Not callable by clients |
-| `delete_account()` | `src/api/account.ts` (RPC) | Deletes the calling user from `auth.users`; cascades remove everything else. Only for `authenticated` |
+| `delete_account(code)` | `src/api/account.ts` (RPC) | Checks `code` against the reauthentication code Supabase Auth emailed (`auth.users.reauthentication_token` = hex sha224 of email + code, sent within the last hour), then deletes the calling user from `auth.users`; cascades remove everything else. A wrong code clears the stored one and returns `false`, so codes can't be guessed by retrying. Only for `authenticated` |
