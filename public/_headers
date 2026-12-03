@@ -5,3 +5,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# iOS reads this to let the iPhone app open sign-in links (Universal Links). Must be JSON.
+/.well-known/apple-app-site-association
+  Content-Type: application/json

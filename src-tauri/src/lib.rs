@@ -130,6 +130,9 @@ mod desktop {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
   tauri::Builder::default()
+    // Sign-in links: a Universal Link on iOS, the `dailychecks://` scheme on macOS (tauri.conf.json).
+    // The web app reads the URL and finishes the sign-in.
+    .plugin(tauri_plugin_deep_link::init())
     .invoke_handler(tauri::generate_handler![desktop::set_tray_tasks])
     .setup(|app| {
       if cfg!(debug_assertions) {
@@ -143,6 +146,11 @@ pub fn run() {
       #[cfg(desktop)]
       {
         use tauri::Emitter;
+        use tauri_plugin_deep_link::DeepLinkExt;
+
+        // A sign-in link was clicked: bring the (possibly hidden) window forward.
+        let handle = app.handle().clone();
+        app.deep_link().on_open_url(move |_event| desktop::show_main_window(&handle));
 
         // Menu bar icon: declared in tauri.conf.json (`app.trayIcon`, a template image
         // macOS tints for light/dark menu bars); its menu is attached here and rebuilt

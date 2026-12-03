@@ -31,6 +31,27 @@
       "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' ipc: http://ipc.localhost https://*.supabase.co wss://*.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'"
     }
   },
+  "plugins": {
+    "deep-link": {
+      "mobile": [
+        {
+          "scheme": [
+            "https"
+          ],
+          "host": "daily-checks.app",
+          "pathPrefix": [
+            "/auth/callback"
+          ],
+          "appLink": true
+        }
+      ],
+      "desktop": {
+        "schemes": [
+          "dailychecks"
+        ]
+      }
+    }
+  },
   "bundle": {
     "active": true,
     "targets": [

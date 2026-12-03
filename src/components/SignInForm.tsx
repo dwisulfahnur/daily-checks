@@ -3,13 +3,15 @@ import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { signInRedirectUrl } from '../api/authLinks'
 import { supabase } from '../api/supabaseClient'
-import { isNativeApp } from '../platform'
+import { isDesktop, isMobileApp } from '../platform'
+
+const linkTarget = isMobileApp ? 'ios' : isDesktop ? 'mac' : 'web'
 
 /**
  * Email sign-in: Supabase sends a magic link AND a 6-digit code.
- * The code path matters for the installed PWA on iOS, where the emailed
- * link opens Safari (separate storage) instead of the home-screen app,
- * and for the desktop app, where the link opens the browser instead.
+ * The link opens wherever it was asked for: this site, the iPhone app (Universal Link) or the Mac
+ * app (`dailychecks://`); see authLinks.ts. The code is the fallback that always works, e.g. when
+ * the email is read on another device, or in a home-screen web app, whose link opens Safari.
  */
 export default function SignInForm({ onSignedIn, autoFocus = true }: { onSignedIn?: () => void; autoFocus?: boolean }) {
   const [email, setEmail] = useState('')
@@ -24,7 +26,7 @@ export default function SignInForm({ onSignedIn, autoFocus = true }: { onSignedI
     setError(null)
     const { error } = await supabase.auth.signInWithOtp({
       email,
-      options: isNativeApp ? {} : { emailRedirectTo: signInRedirectUrl('web', window.location.origin) },
+      options: { emailRedirectTo: signInRedirectUrl(linkTarget, window.location.origin) },
     })
     setBusy(false)
     if (error) setError(error.message)
@@ -72,7 +74,7 @@ export default function SignInForm({ onSignedIn, autoFocus = true }: { onSignedI
             </div>
             <p className="font-semibold">Check your inbox</p>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              {isNativeApp ? 'Enter the code we sent to ' : 'We sent a link and a code to '}
+              Tap the link or enter the code we sent to{' '}
               <span className="font-medium text-slate-900 dark:text-white">{email}</span>
             </p>
           </div>

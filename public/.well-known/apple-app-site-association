@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["9Y249293ZB.app.dailychecks"],
+        "components": [{ "/": "/auth/callback*", "comment": "Sign-in links open the iPhone app" }]
+      }
+    ]
+  }
+}

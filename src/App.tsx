@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router'
 import { hasStarted } from './api/localStore'
 import { isSupabaseConfigured } from './api/supabaseClient'
+import DeepLinkSignIn from './components/DeepLinkSignIn'
 import DesktopTraySync from './components/DesktopTraySync'
 import Logo from './components/Logo'
 import { useAuth } from './hooks/auth'
@@ -44,6 +45,7 @@ export default function App() {
 
   return (
     <>
+      <DeepLinkSignIn />
       <Routes>
         {/* Legal pages use the public layout whether or not you're signed in */}
         <Route path="/privacy" element={<Privacy />} />
