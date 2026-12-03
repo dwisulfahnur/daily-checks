@@ -1,6 +1,6 @@
 name: daily-checks
 options:
-  bundleIdPrefix: app.dailychecks.desktop
+  bundleIdPrefix: app.dailychecks
   deploymentTarget:
     iOS: 15.0
 fileGroups: [../../src]
@@ -11,7 +11,7 @@ settingGroups:
   app:
     base:
       PRODUCT_NAME: Daily Checks
-      PRODUCT_BUNDLE_IDENTIFIER: app.dailychecks.desktop
+      PRODUCT_BUNDLE_IDENTIFIER: app.dailychecks
 targetTemplates:
   app:
     type: application
