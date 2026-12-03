@@ -3,7 +3,7 @@ import PublicLayout from '../components/PublicLayout'
 
 /** Optional contact address shown on the legal pages (set VITE_CONTACT_EMAIL at build time). */
 export const CONTACT = import.meta.env.VITE_CONTACT_EMAIL as string | undefined
-const UPDATED = 'November 25, 2026'
+const UPDATED = 'December 3, 2026'
 
 export function Page({ title, updated = true, children }: { title: string; updated?: boolean; children: ReactNode }) {
   return (
@@ -51,7 +51,7 @@ export function Privacy() {
 
       <h2>Deleting your data</h2>
       <p>
-        Open the account menu (your initial in the top-right corner) and choose <strong>Delete account</strong>. This permanently removes your account and everything in it.
+        Go to <strong>Settings</strong> and choose <strong>Delete account</strong>. This permanently removes your account and everything in it. Tasks you keep without an account live only on your device: clearing the browser's data or deleting the app removes them.
       </p>
     </Page>
   )
@@ -73,7 +73,7 @@ export function Terms() {
       </ul>
 
       <h2>Your content</h2>
-      <p>What you write stays yours. You can delete your account and all its data at any time from the account menu.</p>
+      <p>What you write stays yours. You can delete your account and all its data at any time from <strong>Settings</strong>.</p>
 
       <h2>Liability</h2>
       <p>To the extent the law allows, we're not liable for any loss arising from use of the service, including lost data or missed tasks.</p>
