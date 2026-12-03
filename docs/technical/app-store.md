@@ -109,6 +109,8 @@ If an upload email reports **ITMS-91053 (missing API declaration)**, add the API
 
 ## Submitting for review
 
+Ready-to-paste text for every field (name, subtitle, description, keywords, privacy answers, review notes) is in [App Store listing](app-store-listing.md).
+
 1. **TestFlight first.** Install the build on your own iPhone and Mac from TestFlight and sign in once.
 2. In App Store Connect, fill in for each platform:
    - **Screenshots**: iPhone 6.9" (1320 × 2868) and Mac (e.g. 2880 × 1800). For iPhone, the simulator works:

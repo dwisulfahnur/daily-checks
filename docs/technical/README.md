@@ -28,6 +28,7 @@ For developers working on Daily Checks. Looking for how to *use* the app? See th
 | [macOS app](macos.md) | Tauri desktop app, menu bar icon, building a DMG |
 | [iOS app](ios.md) | Tauri iOS project, simulator, device |
 | [App Store](app-store.md) | Publishing the iPhone and Mac apps: certificates, build, upload, review |
+| [App Store listing](app-store-listing.md) | Copy-paste text for App Store Connect: description, keywords, privacy, review notes |
 | [Releasing](releasing.md) | Signing, notarization, `npm run release` |
 
 ## Working on the code
