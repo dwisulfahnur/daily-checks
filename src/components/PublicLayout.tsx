@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
+import { hasStarted } from '../api/localStore'
 import { useAuth } from '../hooks/auth'
 import Logo from './Logo'
 
@@ -14,7 +15,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
             <Logo className="size-7" />
             Daily Checks
           </Link>
-          {session ? (
+          {session || hasStarted() ? (
             <Link to="/" className="btn-primary ml-auto">Open app</Link>
           ) : (
             <Link to="/login" className="btn-ghost ml-auto">Sign in</Link>

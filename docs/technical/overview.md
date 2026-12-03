@@ -9,6 +9,7 @@
 - **One-off tasks** — tasks for a single date. Unfinished ones from earlier days appear in an **Overdue** list, where you can move them to today, complete or delete them.
 - **Priority & due time** — tasks sort undone first, then by priority, then by due time. A due time that has passed is highlighted.
 - **History & streaks** — a monthly heatmap of how much you finished each day, a streak for each routine, and overall / best streaks of "perfect" days.
+- **No account needed** — signed out, data is saved on the device; signing in uploads it to the account.
 - **Synced everywhere** — the same account on web, phone, Mac and iPhone.
 
 ## Platforms

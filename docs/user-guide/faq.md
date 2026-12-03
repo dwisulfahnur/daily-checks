@@ -4,6 +4,9 @@
 
 ## Signing in
 
+### Do I need an account?
+No. Without one, your tasks are saved only on this device. Sign in from **Settings** to back them up and sync them to your other devices. Everything you added comes with you. See [Sign in & your account](account.md#sign-in-to-back-up-and-sync).
+
 ### I didn't get the sign-in email
 Wait a minute and check your spam or junk folder. Make sure the email address is spelled correctly, then try again.
 
@@ -30,7 +33,7 @@ Go back to yesterday with the week strip on the Today screen and check it there.
 **Archive** stops a routine from today on but keeps its history. **Delete** removes it and its history. See [Your day](your-day.md#edit-stop-or-delete-a-task).
 
 ### Does it work at midnight / across timezones?
-Your day follows your timezone, set when you first signed in. If the app is open at midnight it switches to the new day on its own.
+Your day follows your timezone: the device's timezone before you sign in, then the one set when you first signed in. If the app is open at midnight it switches to the new day on its own.
 
 ## Sync & devices
 
@@ -38,7 +41,7 @@ Your day follows your timezone, set when you first signed in. If the app is open
 Both need to be signed in to the **same email**. Changes from another device show up when you switch back to the app. If something still looks old, close and reopen the app or reload the page.
 
 ### Does it work offline?
-You need an internet connection to load and save tasks.
+Without an account, yes: everything is saved on the device. Once signed in, you need an internet connection to load and save tasks.
 
 ## Mac app
 
@@ -54,4 +57,4 @@ Two copies of the app are open. Quit one of them.
 ## Account
 
 ### How do I delete my account?
-**Account** button → **Delete account** → type `DELETE`. This erases everything permanently. See [Sign in & your account](account.md#delete-your-account).
+**Settings** → **Delete account** → type `DELETE`. This erases everything permanently. See [Sign in & your account](account.md#delete-your-account).

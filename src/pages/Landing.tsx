@@ -5,6 +5,7 @@ import DownloadSection from '../components/DownloadSection'
 import PublicLayout from '../components/PublicLayout'
 import ProgressRing from '../components/ProgressRing'
 import TaskItem from '../components/TaskItem'
+import { markStarted } from '../api/localStore'
 import type { Category, Task } from '../core'
 
 const FEATURES = [
@@ -96,10 +97,10 @@ export default function Landing() {
               Set up your routines once. Every morning they're ready to check off again, and your history shows how consistent you've been.
             </p>
             <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-              <Link to="/login" className="btn-primary px-5 py-3 text-base">
+              <Link to="/" onClick={markStarted} className="btn-primary px-5 py-3 text-base">
                 Get started free <ArrowRight className="size-4" />
               </Link>
-              <span className="text-sm text-slate-500 dark:text-slate-400">Sign in with your email. No password.</span>
+              <span className="text-sm text-slate-500 dark:text-slate-400">No account needed. Sign in later to sync.</span>
             </div>
             <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
               Also for Mac, Windows and your phone.{' '}
@@ -154,8 +155,8 @@ export default function Landing() {
         <div className="relative overflow-hidden rounded-3xl bg-indigo-600 px-6 py-12 text-center text-white shadow-xl shadow-indigo-600/20">
           <div aria-hidden="true" className="pointer-events-none absolute -right-24 -bottom-24 size-72 rounded-full bg-white/10 blur-2xl" />
           <h2 className="relative text-2xl font-bold tracking-tight sm:text-3xl">Start tomorrow with a clear list</h2>
-          <p className="relative mx-auto mt-3 max-w-md text-indigo-100">Free to use. Your data stays private to your account, and you can delete it any time.</p>
-          <Link to="/login" className="btn relative mt-7 bg-white px-5 py-3 text-base text-indigo-700 shadow-sm hover:bg-indigo-50">
+          <p className="relative mx-auto mt-3 max-w-md text-indigo-100">Free to use, no account needed. When you sign in to sync, your data stays private to your account, and you can delete it any time.</p>
+          <Link to="/" onClick={markStarted} className="btn relative mt-7 bg-white px-5 py-3 text-base text-indigo-700 shadow-sm hover:bg-indigo-50">
             Create your list <ArrowRight className="size-4" />
           </Link>
         </div>

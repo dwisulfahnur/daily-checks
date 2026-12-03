@@ -66,6 +66,20 @@ A task is **done on day D** if and only if a `task_completions` row exists for `
 
 Which tasks appear on a given day is decided in code — see [Scheduling & streaks](scheduling-and-streaks.md).
 
+## Data saved before sign-in
+
+Signed out, the same rows live in the browser's or app's `localStorage` (key `dc.local.v1`): `categories`, `tasks` and `completions` arrays with the same shape, `user_id = 'local'`, and UUID ids made by `crypto.randomUUID()`. A `dirty` flag records whether the person changed anything, so untouched starter data is never uploaded.
+
+On sign-in, `uploadLocalData()` in `src/api/sync.ts` copies it into the account:
+
+1. **Categories:** a local category whose name matches one in the account (case-insensitive) merges into it. This catches the starter Home / Office / Personal Project. The others are inserted with their local ids.
+2. **Tasks:** inserted with their local ids, with `category_id` pointed at the merged category.
+3. **Completions:** inserted, ignoring any `(task_id, date)` the account already has.
+
+`user_id` is left out, so the column default (`auth.uid()`) fills it in. The order is required by the RLS checks below. Everything is an upsert, sent in chunks of 500, so a retry after a partial failure is harmless. Categories and tasks overwrite on `id` (only rows this upload created can match, since the ids are local UUIDs). Completions ignore an existing `(task_id, date)`.
+
+The app keeps writing locally while the upload runs, for example a check from the Mac menu bar. A `rev` counter, bumped on every local write, catches this: after each pass the upload compares `rev` with its snapshot and runs another pass if it changed. The local copy is cleared only after a pass where nothing changed. A delete or uncheck made during the upload is not sent, so the account may still have that row. A Web Locks lock (`navigator.locks`) keeps two open tabs from uploading at once.
+
 ## Archive vs delete
 
 | Action | Effect |

@@ -2,6 +2,20 @@
 
 [← User guide](README.md)
 
+## Use it without an account
+
+You don't need an account. Open the app and start adding tasks. Until you sign in, everything is saved **only on this device** (in this browser, or in this app). It doesn't sync, and clearing your browser data deletes it.
+
+## Sign in to back up and sync
+
+Go to **Settings** (or tap **Sign in to sync** at the top) and sign in there. Everything you added before signing in moves into your account:
+
+- Your tasks, history and streaks are kept.
+- A category with the same name as one in your account, like 🏠 Home, is merged into it. Other categories are added.
+- If you already had an account with tasks, the tasks from this device are added to them.
+
+If the upload fails (for example, you're offline), Settings shows an error. Your tasks stay on the device. Choose **Try again**, or **Discard this device's tasks** to drop them and only use what's in your account.
+
 ## Sign in
 
 Daily Checks has no passwords. You sign in with your email:
@@ -16,7 +30,7 @@ Daily Checks has no passwords. You sign in with your email:
 | Mac app, iPhone app, or home-screen app | **The code** — the link would open your browser instead of the app |
 | A different device than where you read email | **The code** |
 
-The first time you sign in, your account is created with three starter categories: 🏠 Home, 💼 Office and 🚀 Personal Project.
+Everyone starts with three categories: 🏠 Home, 💼 Office and 🚀 Personal Project.
 
 The code expires after a short while. If it no longer works, request a new one.
 
@@ -26,11 +40,11 @@ You stay signed in on each device until you sign out. Your tasks sync between al
 
 ## Sign out
 
-Tap the **account** button (your initial, top right) → **Sign out**.
+Go to **Settings** → **Sign out**. Your tasks stay in your account. The app goes back to an empty list saved on this device.
 
 ## Delete your account
 
-Tap the **account** button → **Delete account**, type `DELETE` and confirm.
+Go to **Settings** → **Delete account**, type `DELETE` and confirm.
 
 This permanently deletes your account and **all** your categories, tasks and history. It can't be undone.
 

@@ -9,7 +9,7 @@ pages / components   React UI (Tailwind)
         │
       hooks          TanStack Query hooks, auth context
         │
-       api           Supabase calls (no React)
+       api           Supabase or local-storage calls (no React)
         │
        core          Pure TypeScript domain logic (no React, no DOM, no Supabase)
 ```
@@ -21,11 +21,12 @@ Each layer only imports from the layers below it. `src/core` and `src/api` have 
 ```
 src/
   core/         types, dates, schedule, streaks + core.test.ts   → Scheduling & streaks doc
-  api/          supabaseClient, profile, categories, tasks, completions, account
+  api/          supabaseClient, profile, categories, tasks, completions, account,
+                backend (local vs cloud switch), localStore, sync (+ local.test.ts)
   hooks/        auth.tsx (session context), data.ts (query + mutation hooks)
-  pages/        Today, History, Categories, Login, Landing, Legal, Setup
+  pages/        Today, History, Categories, Settings, Login, Landing, Legal, Setup
   components/   TaskForm, TaskItem, DayHeader, Modal, ProgressRing, DownloadSection,
-                DesktopTraySync, PublicLayout, Logo
+                DesktopTraySync, PublicLayout, Logo, SignInForm
   platform.ts   Browser vs native app detection, Tauri bridge
   App.tsx       Routes and app shell (header, bottom nav, account menu)
 supabase/       SQL migrations                                    → Data model doc
@@ -40,18 +41,35 @@ public/         _headers (CSP), manifest.webmanifest, favicon
 - **Mutations**: `useSaveTask`, `useUpdateTask`, `useDeleteTask`, `useSaveCategory`, … invalidate the matching query on success.
 - **Check / uncheck** (`useToggleCompletion`) is **optimistic**: the cache updates immediately, the request runs in the background, and the cache re-syncs afterwards (rolled back on error).
 
+## Local and cloud mode
+
+The app works without an account. Every function in `src/api` (except `account.ts` and `sync.ts`) checks `isCloud()` from `src/api/backend.ts`:
+
+| Mode | When | Data goes to |
+|---|---|---|
+| **local** | Signed out, or signed in while this device's data is still uploading | `localStorage` key `dc.local.v1`, via `src/api/localStore.ts` |
+| **cloud** | Signed in, nothing left to upload | Supabase |
+
+Only `AuthProvider` (`src/hooks/auth.tsx`) switches mode, and it clears the TanStack Query cache whenever it does, so screens never mix the two stores. The hooks and pages don't know which mode is active.
+
+- **Local store:** starts with the same three starter categories as a new account. It enforces the database's check constraints, so anything saved locally can be uploaded later. Signed out, the day follows the device's timezone.
+- **Upload on sign-in:** when a session appears and the local store has changes, `uploadLocalData()` (`src/api/sync.ts`) runs before the switch to cloud. See [Data model → Data saved before sign-in](data-model.md#data-saved-before-sign-in).
+  - The app stays in local mode until the upload finishes. Writes made meanwhile are sent on a further pass, except deletes and unchecks.
+  - If the upload fails, the app stays local and Settings shows the error with **Try again** or **Discard**. It also retries on the next launch.
+- **Sign out:** the app goes back to local mode. The local store is empty again after an upload, apart from the starter categories.
+
 ## Routing (`src/App.tsx`)
 
-| Signed in? | Route | Page |
-|---|---|---|
-| No | `/` | Landing (web) or Login (native apps) |
-| No | `/login` | Login |
-| Any | `/privacy`, `/terms` | Legal pages |
-| Yes | `/` | Today |
-| Yes | `/history` | History |
-| Yes | `/categories` | Categories |
+| Route | Page |
+|---|---|
+| `/` | Today. On the web, a first-time signed-out visitor sees **Landing** instead until they choose **Get started** (`hasStarted()` in `localStore.ts`) |
+| `/history` | History |
+| `/categories` | Categories |
+| `/settings` | Settings: account, sign in / sign out, upload status, delete account |
+| `/login` | Standalone sign-in page (redirects to `/` when signed in) |
+| `/privacy`, `/terms` | Legal pages |
 
-Unknown paths redirect to `/`. Missing Supabase env vars show the **Setup** page.
+Signed in or not, the same app shell and pages are used. Unknown paths redirect to `/`. Missing Supabase env vars show the **Setup** page.
 
 ## Platform detection (`src/platform.ts`)
 
@@ -59,7 +77,7 @@ The same bundle runs in a browser, the macOS app and the iOS app. Three flags de
 
 | Flag | True in | Controls |
 |---|---|---|
-| `isNativeApp` | macOS and iOS apps (Tauri) | Login instead of Landing at `/`; code-only sign-in; no "Back to home" link |
+| `isNativeApp` | macOS and iOS apps (Tauri) | Never shows Landing; code-only sign-in; no "Back to home" link |
 | `isMobileApp` | iOS / Android app | — (used to derive `isDesktop`) |
 | `isDesktop` | macOS app (and future Windows/Linux) | Menu bar icon sync and its events |
 

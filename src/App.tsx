@@ -1,35 +1,32 @@
-import { useQueryClient } from '@tanstack/react-query'
-import { CalendarDays, CheckCircle2, Loader2, LogOut, Tags, Trash2 } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
-import { NavLink, Navigate, Route, Routes, useNavigate } from 'react-router'
-import { deleteAccount } from './api/account'
-import { isSupabaseConfigured, supabase } from './api/supabaseClient'
+import { CalendarDays, CheckCircle2, CloudUpload, Settings as SettingsIcon, Tags } from 'lucide-react'
+import { useEffect } from 'react'
+import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router'
+import { hasStarted } from './api/localStore'
+import { isSupabaseConfigured } from './api/supabaseClient'
 import DesktopTraySync from './components/DesktopTraySync'
 import Logo from './components/Logo'
-import Modal from './components/Modal'
 import { useAuth } from './hooks/auth'
 import Categories from './pages/Categories'
 import History from './pages/History'
 import Landing from './pages/Landing'
 import { Privacy, Terms } from './pages/Legal'
 import Login from './pages/Login'
+import Settings from './pages/Settings'
 import Setup from './pages/Setup'
 import Today from './pages/Today'
-import { invokeDesktop, isDesktop, isNativeApp, onDesktopEvent } from './platform'
+import { isDesktop, isNativeApp, onDesktopEvent } from './platform'
 
 const NAV = [
   { to: '/', label: 'Today', icon: CheckCircle2 },
   { to: '/history', label: 'History', icon: CalendarDays },
   { to: '/categories', label: 'Categories', icon: Tags },
+  { to: '/settings', label: 'Settings', icon: SettingsIcon },
 ]
 
 export default function App() {
   const { session, loading } = useAuth()
-
-  // Desktop: the menu bar "Today's Tasks" submenu shows a sign-in hint while signed out.
-  useEffect(() => {
-    if (!loading && !session) invokeDesktop('set_tray_tasks', { tasks: null }).catch(console.error)
-  }, [loading, session])
+  // Re-render on navigation: "Get started" on the landing page records the choice, then goes to `/`.
+  useLocation()
 
   if (!isSupabaseConfigured) return <Setup />
   if (loading)
@@ -39,27 +36,25 @@ export default function App() {
       </div>
     )
 
+  // The app works without an account (data stays on the device). Only first-time web visitors
+  // see the marketing page at `/`; the native apps open straight on Today.
+  const showLanding = !session && !isNativeApp && !hasStarted()
+
   return (
     <Routes>
       {/* Legal pages use the public layout whether or not you're signed in */}
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/terms" element={<Terms />} />
-      {session ? (
-        <Route path="*" element={<AppShell email={session.user.email ?? ''} />} />
-      ) : (
-        <>
-          {/* The desktop app skips the marketing page and opens on sign-in */}
-          <Route path="/" element={isNativeApp ? <Login /> : <Landing />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </>
-      )}
+      <Route path="/login" element={session ? <Navigate to="/" replace /> : <Login />} />
+      {showLanding && <Route path="/" element={<Landing />} />}
+      <Route path="*" element={<AppShell />} />
     </Routes>
   )
 }
 
-function AppShell({ email }: { email: string }) {
+function AppShell() {
   const navigate = useNavigate()
+  const { session } = useAuth()
   // "New Task…" in the desktop menu bar menu: go to Today and open the task form.
   useEffect(() => onDesktopEvent('new-task', () => navigate('/', { state: { newTask: Date.now() } })), [navigate])
 
@@ -89,7 +84,11 @@ function AppShell({ email }: { email: string }) {
             </NavLink>
           ))}
         </nav>
-        <AccountMenu email={email} />
+        {!session && (
+          <Link to="/settings" className="btn-ghost ml-auto px-2.5 py-1.5 text-xs sm:ml-0">
+            <CloudUpload className="size-4" /> Sign in to sync
+          </Link>
+        )}
       </header>
 
       {isDesktop && <DesktopTraySync />}
@@ -99,6 +98,7 @@ function AppShell({ email }: { email: string }) {
           <Route path="/" element={<Today />} />
           <Route path="/history" element={<History />} />
           <Route path="/categories" element={<Categories />} />
+          <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
@@ -126,96 +126,5 @@ function AppShell({ email }: { email: string }) {
         ))}
       </nav>
     </div>
-  )
-}
-
-function AccountMenu({ email }: { email: string }) {
-  const qc = useQueryClient()
-  const [open, setOpen] = useState(false)
-  const [confirmDelete, setConfirmDelete] = useState(false)
-  const ref = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (!open) return
-    const close = (e: MouseEvent | KeyboardEvent) => {
-      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !ref.current?.contains(e.target as Node)) setOpen(false)
-    }
-    document.addEventListener('mousedown', close)
-    document.addEventListener('keydown', close)
-    return () => {
-      document.removeEventListener('mousedown', close)
-      document.removeEventListener('keydown', close)
-    }
-  }, [open])
-
-  const signOut = async () => {
-    await supabase.auth.signOut()
-    qc.clear()
-  }
-
-  return (
-    <div ref={ref} className="relative ml-auto sm:ml-0">
-      <button
-        className="grid size-8 place-items-center rounded-full bg-indigo-100 text-sm font-semibold text-indigo-700 uppercase transition hover:ring-4 hover:ring-indigo-500/15 dark:bg-indigo-950 dark:text-indigo-300"
-        onClick={() => setOpen((o) => !o)}
-        aria-label="Account"
-        aria-expanded={open}
-      >
-        {email[0] ?? '?'}
-      </button>
-      {open && (
-        <div className="card absolute right-0 mt-2 w-60 p-1.5 shadow-lg motion-safe:animate-fade">
-          <div className="truncate px-2.5 py-2 text-xs text-slate-500" title={email}>{email}</div>
-          <button className="btn-ghost w-full justify-start" onClick={signOut}>
-            <LogOut className="size-4" /> Sign out
-          </button>
-          <button className="btn-danger w-full justify-start" onClick={() => { setOpen(false); setConfirmDelete(true) }}>
-            <Trash2 className="size-4" /> Delete account
-          </button>
-        </div>
-      )}
-      {confirmDelete && <DeleteAccount email={email} onClose={() => setConfirmDelete(false)} />}
-    </div>
-  )
-}
-
-function DeleteAccount({ email, onClose }: { email: string; onClose: () => void }) {
-  const qc = useQueryClient()
-  const [typed, setTyped] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-
-  const run = async () => {
-    setBusy(true)
-    setError(null)
-    try {
-      await deleteAccount()
-      await supabase.auth.signOut({ scope: 'local' })
-      qc.clear()
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Something went wrong')
-      setBusy(false)
-    }
-  }
-
-  return (
-    <Modal title="Delete account" onClose={onClose}>
-      <div className="space-y-4 text-sm">
-        <p className="text-slate-600 dark:text-slate-300">
-          This permanently deletes <span className="font-medium text-slate-900 dark:text-white">{email}</span> with all categories, tasks and history. It can't be undone.
-        </p>
-        <div>
-          <label className="label" htmlFor="confirm-delete">Type DELETE to confirm</label>
-          <input id="confirm-delete" className="input" autoComplete="off" value={typed} onChange={(e) => setTyped(e.target.value)} />
-        </div>
-        {error && <p className="text-red-600 dark:text-red-400">{error}</p>}
-        <div className="flex justify-end gap-2">
-          <button className="btn-ghost" onClick={onClose}>Cancel</button>
-          <button className="btn bg-red-600 text-white hover:bg-red-500" disabled={typed !== 'DELETE' || busy} onClick={run}>
-            {busy && <Loader2 className="size-4 animate-spin" />} Delete forever
-          </button>
-        </div>
-      </div>
-    </Modal>
   )
 }

@@ -36,6 +36,7 @@ export function Privacy() {
         <li><strong>What you enter</strong>: categories, tasks, notes, and which days you checked them off.</li>
         <li><strong>Your timezone</strong>, so days start at your midnight.</li>
       </ul>
+      <p>If you use Daily Checks without signing in, your categories, tasks and history are stored only on your device, in the browser's or app's local storage, and never sent to us. When you sign in, they're uploaded to your account.</p>
       <p>There are no ads, no analytics and no tracking cookies. Your browser keeps a sign-in session in local storage so you stay signed in.</p>
 
       <h2>Who can see it</h2>

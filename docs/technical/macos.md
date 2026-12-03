@@ -40,7 +40,7 @@ Open Daily Checks
 Quit Daily Checks        ⌘Q
 ```
 
-- **Today's Tasks** lists today's tasks with checkmarks; clicking one checks or unchecks it. It shows "Loading…", "Sign in to see your tasks" or "Nothing scheduled today" when there's nothing to list. After 30 tasks, a "N more in the app…" item opens the window.
+- **Today's Tasks** lists today's tasks with checkmarks; clicking one checks or unchecks it. It shows "Loading…" or "Nothing scheduled today" when there's nothing to list. It works signed out too, with the tasks saved on the Mac. (The Rust side still has a "Sign in to see your tasks" state for `tasks: null`, which the web app no longer sends.) After 30 tasks, a "N more in the app…" item opens the window.
 - **New Task…** opens the window on Today with the new-task form open.
 - The list refreshes when you change tasks in the app, every 2 minutes (to pick up changes from other devices), and at midnight.
 

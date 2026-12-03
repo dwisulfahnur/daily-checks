@@ -1,5 +1,6 @@
 import { Download, Globe, Laptop, Monitor, type LucideIcon } from 'lucide-react'
 import { Link } from 'react-router'
+import { markStarted } from '../api/localStore'
 
 /** Installer links, set at build time (e.g. GitHub Releases "latest" URLs). Unset = "Coming soon". */
 const MAC_URL = import.meta.env.VITE_MAC_DOWNLOAD_URL as string | undefined
@@ -88,7 +89,7 @@ export default function DownloadSection() {
               <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{o.text}</p>
               <div className="mt-5">
                 {o.id === 'other' ? (
-                  <Link to="/login" className={`${recommended ? 'btn-primary' : SECONDARY} w-full`}>
+                  <Link to="/" onClick={markStarted} className={`${recommended ? 'btn-primary' : SECONDARY} w-full`}>
                     <Globe className="size-4" /> {o.cta}
                   </Link>
                 ) : o.href ? (
