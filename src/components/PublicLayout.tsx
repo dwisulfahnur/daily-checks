@@ -4,7 +4,7 @@ import { hasStarted } from '../api/localStore'
 import { useAuth } from '../hooks/auth'
 import Logo from './Logo'
 
-/** Header + footer for the signed-out pages (landing, privacy, terms). */
+/** Header + footer for the signed-out pages (landing, privacy, terms, support). */
 export default function PublicLayout({ children }: { children: ReactNode }) {
   const { session } = useAuth()
   return (
@@ -33,6 +33,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
           <nav className="flex gap-4 sm:ml-auto">
             <Link to="/privacy" className="hover:text-slate-900 dark:hover:text-white">Privacy</Link>
             <Link to="/terms" className="hover:text-slate-900 dark:hover:text-white">Terms</Link>
+            <Link to="/support" className="hover:text-slate-900 dark:hover:text-white">Support</Link>
           </nav>
         </div>
       </footer>

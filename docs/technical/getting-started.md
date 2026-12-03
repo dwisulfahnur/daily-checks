@@ -26,7 +26,7 @@ Optional variables:
 
 | Variable | Effect |
 |---|---|
-| `VITE_CONTACT_EMAIL` | Contact address on the Privacy and Terms pages |
+| `VITE_CONTACT_EMAIL` | Contact address on the Privacy, Terms and Support pages. Set it for the live site: Apple requires contact details on the Support URL |
 | `VITE_MAC_DOWNLOAD_URL` | Turns on the landing page's "Download for Mac" button |
 | `VITE_WINDOWS_DOWNLOAD_URL` | Turns on the "Download for Windows" button |
 

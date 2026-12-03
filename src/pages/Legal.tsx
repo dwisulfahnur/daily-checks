@@ -2,15 +2,15 @@ import type { ReactNode } from 'react'
 import PublicLayout from '../components/PublicLayout'
 
 /** Optional contact address shown on the legal pages (set VITE_CONTACT_EMAIL at build time). */
-const CONTACT = import.meta.env.VITE_CONTACT_EMAIL as string | undefined
+export const CONTACT = import.meta.env.VITE_CONTACT_EMAIL as string | undefined
 const UPDATED = 'November 25, 2026'
 
-function Page({ title, children }: { title: string; children: ReactNode }) {
+export function Page({ title, updated = true, children }: { title: string; updated?: boolean; children: ReactNode }) {
   return (
     <PublicLayout>
       <article className="mx-auto max-w-2xl px-4 py-12 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300 [&_h2]:mt-8 [&_h2]:mb-2 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-slate-900 dark:[&_h2]:text-white [&_li]:mt-1 [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5">
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{title}</h1>
-        <p className="text-sm text-slate-500">Last updated {UPDATED}</p>
+        {updated && <p className="text-sm text-slate-500">Last updated {UPDATED}</p>}
         {children}
         {CONTACT && (
           <>

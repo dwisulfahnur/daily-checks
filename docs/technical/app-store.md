@@ -115,7 +115,7 @@ If an upload email reports **ITMS-91053 (missing API declaration)**, add the API
      ```bash
      xcrun simctl io booted screenshot iphone-1.png
      ```
-   - **Privacy Policy URL**: the site's `/privacy` page. **Support URL**: the site or a contact page.
+   - **Privacy Policy URL**: the site's `/privacy` page. **Support URL**: the site's `/support` page (needs `VITE_CONTACT_EMAIL` set in the web build).
    - **App Privacy**: *Data not used for tracking*. Collected and linked to the user: **Email Address** and **Other User Content**, both for *App Functionality*.
    - **Category**: Productivity. **Age rating**: 4+.
 3. **App Review Information → Sign-in required.** Reviewers can't receive codes sent to their own email, so give them a dedicated review mailbox:

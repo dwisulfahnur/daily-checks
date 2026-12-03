@@ -68,6 +68,7 @@ Only `AuthProvider` (`src/hooks/auth.tsx`) switches mode, and it clears the TanS
 | `/settings` | Settings: account, sign in / sign out, upload status, delete account |
 | `/login` | Standalone sign-in page (redirects to `/` when signed in) |
 | `/privacy`, `/terms` | Legal pages |
+| `/support` | Public help page with FAQ and contact; the App Store Support URL |
 
 Signed in or not, the same app shell and pages are used. Unknown paths redirect to `/`. Missing Supabase env vars show the **Setup** page.
 

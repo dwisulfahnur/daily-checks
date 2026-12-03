@@ -13,6 +13,7 @@ import { Privacy, Terms } from './pages/Legal'
 import Login from './pages/Login'
 import Settings from './pages/Settings'
 import Setup from './pages/Setup'
+import Support from './pages/Support'
 import Today from './pages/Today'
 import { isDesktop, isNativeApp, onDesktopEvent } from './platform'
 
@@ -45,6 +46,7 @@ export default function App() {
       {/* Legal pages use the public layout whether or not you're signed in */}
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/terms" element={<Terms />} />
+      <Route path="/support" element={<Support />} />
       <Route path="/login" element={session ? <Navigate to="/" replace /> : <Login />} />
       {showLanding && <Route path="/" element={<Landing />} />}
       <Route path="*" element={<AppShell />} />
