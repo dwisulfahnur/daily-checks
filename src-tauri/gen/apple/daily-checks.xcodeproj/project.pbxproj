@@ -348,7 +348,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = app.dailychecks;
 				PRODUCT_NAME = "Daily Checks";
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALID_ARCHS = arm64;
 				DEVELOPMENT_TEAM = "9Y249293ZB";
 			};
@@ -443,7 +443,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = app.dailychecks;
 				PRODUCT_NAME = "Daily Checks";
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALID_ARCHS = arm64;
 				DEVELOPMENT_TEAM = "9Y249293ZB";
 			};

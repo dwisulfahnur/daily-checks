@@ -12,6 +12,7 @@ settingGroups:
     base:
       PRODUCT_NAME: Daily Checks
       PRODUCT_BUNDLE_IDENTIFIER: app.dailychecks
+      TARGETED_DEVICE_FAMILY: "1"
 targetTemplates:
   app:
     type: application
@@ -49,11 +50,6 @@ targets:
         UIRequiredDeviceCapabilities: [arm64, metal]
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
-          - UIInterfaceOrientationLandscapeLeft
-          - UIInterfaceOrientationLandscapeRight
-        UISupportedInterfaceOrientations~ipad:
-          - UIInterfaceOrientationPortrait
-          - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
         CFBundleShortVersionString: 0.0.2
