@@ -61,13 +61,13 @@ function AppShell() {
   useEffect(() => onDesktopEvent('new-task', () => navigate('/', { state: { newTask: Date.now() } })), [navigate])
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-2xl flex-col pb-24 sm:pb-8">
+    <div className="mx-auto flex min-h-dvh max-w-3xl flex-col pb-24 md:pb-8">
       <header className="sticky top-0 z-20 flex items-center gap-3 bg-slate-100/80 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 backdrop-blur-xl dark:bg-slate-950/80">
-        <span className="flex items-center gap-2 text-[15px] font-semibold tracking-tight">
+        <span className="flex shrink-0 items-center gap-2 text-[15px] font-semibold tracking-tight whitespace-nowrap">
           <Logo className="size-7" />
           Daily Checks
         </span>
-        <nav className="ml-auto hidden gap-1 rounded-xl bg-slate-200/60 p-1 sm:flex dark:bg-slate-900">
+        <nav className="ml-auto hidden gap-1 rounded-xl bg-slate-200/60 p-1 md:flex dark:bg-slate-900">
           {NAV.map((n) => (
             <NavLink
               key={n.to}
@@ -87,7 +87,7 @@ function AppShell() {
           ))}
         </nav>
         {!session && (
-          <Link to="/settings" className="btn-ghost ml-auto px-2.5 py-1.5 text-xs sm:ml-0">
+          <Link to="/settings" className="btn-ghost ml-auto shrink-0 px-2.5 py-1.5 text-xs whitespace-nowrap md:ml-0">
             <CloudUpload className="size-4" /> Sign in to sync
           </Link>
         )}
@@ -105,8 +105,8 @@ function AppShell() {
         </Routes>
       </main>
 
-      {/* Bottom tab bar on phones */}
-      <nav className="fixed inset-x-0 bottom-0 z-20 flex border-t border-slate-200/70 bg-white/85 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl sm:hidden dark:border-slate-800 dark:bg-slate-900/85">
+      {/* Bottom tab bar on phones and narrow windows */}
+      <nav className="fixed inset-x-0 bottom-0 z-20 flex border-t border-slate-200/70 bg-white/85 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden dark:border-slate-800 dark:bg-slate-900/85">
         {NAV.map((n) => (
           <NavLink
             key={n.to}
