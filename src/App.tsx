@@ -6,6 +6,7 @@ import { isSupabaseConfigured } from './api/supabaseClient'
 import DesktopTraySync from './components/DesktopTraySync'
 import Logo from './components/Logo'
 import { useAuth } from './hooks/auth'
+import AuthCallback from './pages/AuthCallback'
 import Categories from './pages/Categories'
 import History from './pages/History'
 import Landing from './pages/Landing'
@@ -42,15 +43,19 @@ export default function App() {
   const showLanding = !session && !isNativeApp && !hasStarted()
 
   return (
-    <Routes>
-      {/* Legal pages use the public layout whether or not you're signed in */}
-      <Route path="/privacy" element={<Privacy />} />
-      <Route path="/terms" element={<Terms />} />
-      <Route path="/support" element={<Support />} />
-      <Route path="/login" element={session ? <Navigate to="/" replace /> : <Login />} />
-      {showLanding && <Route path="/" element={<Landing />} />}
-      <Route path="*" element={<AppShell />} />
-    </Routes>
+    <>
+      <Routes>
+        {/* Legal pages use the public layout whether or not you're signed in */}
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="/terms" element={<Terms />} />
+        <Route path="/support" element={<Support />} />
+        <Route path="/login" element={session ? <Navigate to="/" replace /> : <Login />} />
+        {/* Emailed sign-in links land here (browser), or are routed here (native deep links) */}
+        <Route path="/auth/callback" element={<AuthCallback />} />
+        {showLanding && <Route path="/" element={<Landing />} />}
+        <Route path="*" element={<AppShell />} />
+      </Routes>
+    </>
   )
 }
 

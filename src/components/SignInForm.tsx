@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, Loader2, Mail, MailCheck } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
+import { signInRedirectUrl } from '../api/authLinks'
 import { supabase } from '../api/supabaseClient'
 import { isNativeApp } from '../platform'
 
@@ -21,7 +22,10 @@ export default function SignInForm({ onSignedIn, autoFocus = true }: { onSignedI
     e.preventDefault()
     setBusy(true)
     setError(null)
-    const { error } = await supabase.auth.signInWithOtp({ email, options: isNativeApp ? {} : { emailRedirectTo: window.location.origin } })
+    const { error } = await supabase.auth.signInWithOtp({
+      email,
+      options: isNativeApp ? {} : { emailRedirectTo: signInRedirectUrl('web', window.location.origin) },
+    })
     setBusy(false)
     if (error) setError(error.message)
     else setStep('code')
