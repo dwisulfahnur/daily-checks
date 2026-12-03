@@ -49,6 +49,10 @@
     ],
     "macOS": {
       "minimumSystemVersion": "11.0"
+    },
+    "iOS": {
+      "developmentTeam": "9Y249293ZB",
+      "minimumSystemVersion": "15.0"
     }
   }
 }
